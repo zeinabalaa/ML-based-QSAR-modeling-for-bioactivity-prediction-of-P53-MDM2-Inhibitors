@@ -1,0 +1,206 @@
+{
+  "versions": {
+    "python": "3.13.18",
+    "rdkit": "2026.09.3",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6"
+  },
+  "target": "CHEMBL5023",
+  "seed": 42,
+  "quick_mode": false,
+  "data_source": "ChEMBL REST API download, target CHEMBL5023, 2026-12-10",
+  "n_labelled": 4107,
+  "class_counts": {
+    "0": 1546,
+    "1": 2561
+  },
+  "split_sizes": {
+    "train": 2628,
+    "validation": 657,
+    "holdout": 822
+  },
+  "rf_best": {
+    "params": {
+      "model__min_samples_leaf": 2,
+      "model__max_features": "sqrt",
+      "model__max_depth": 20,
+      "model__bootstrap": false
+    },
+    "cv_auc": 0.9367047818379213,
+    "bits_after_filters": 481
+  },
+  "svm_best": {
+    "params": {
+      "model__C": 10.0,
+      "model__gamma": 0.01
+    },
+    "cv_auc": 0.9321068803195678
+  },
+  "metrics": [
+    {
+      "model": "RF",
+      "split": "validation",
+      "n": 657,
+      "accuracy": 0.8949771689,
+      "balanced_accuracy": 0.8764194727,
+      "precision": 0.8883826879,
+      "recall": 0.9512195122,
+      "f1": 0.9187279152,
+      "mcc": 0.7744296564,
+      "roc_auc": 0.9491655969,
+      "average_precision": 0.9536402224,
+      "confusion_[0,1]": [
+        [
+          198,
+          49
+        ],
+        [
+          20,
+          390
+        ]
+      ]
+    },
+    {
+      "model": "RF",
+      "split": "holdout",
+      "n": 822,
+      "accuracy": 0.8771289538,
+      "balanced_accuracy": 0.8545865743,
+      "precision": 0.8691756272,
+      "recall": 0.9454191033,
+      "f1": 0.9056956116,
+      "mcc": 0.7356498368,
+      "roc_auc": 0.9247146994,
+      "average_precision": 0.9234714842,
+      "confusion_[0,1]": [
+        [
+          236,
+          73
+        ],
+        [
+          28,
+          485
+        ]
+      ]
+    },
+    {
+      "model": "SVM",
+      "split": "validation",
+      "n": 657,
+      "accuracy": 0.898021309,
+      "balanced_accuracy": 0.8804680557,
+      "precision": 0.8924485126,
+      "recall": 0.9512195122,
+      "f1": 0.9208972845,
+      "mcc": 0.7809739372,
+      "roc_auc": 0.9443862941,
+      "average_precision": 0.9565999169,
+      "confusion_[0,1]": [
+        [
+          200,
+          47
+        ],
+        [
+          20,
+          390
+        ]
+      ]
+    },
+    {
+      "model": "SVM",
+      "split": "holdout",
+      "n": 822,
+      "accuracy": 0.8844282238,
+      "balanced_accuracy": 0.8636518481,
+      "precision": 0.8772563177,
+      "recall": 0.9473684211,
+      "f1": 0.9109653233,
+      "mcc": 0.751504244,
+      "roc_auc": 0.916684015,
+      "average_precision": 0.9296622125,
+      "confusion_[0,1]": [
+        [
+          241,
+          68
+        ],
+        [
+          27,
+          486
+        ]
+      ]
+    }
+  ],
+  "descriptor_rf_holdout": {
+    "model": "RF_descriptors",
+    "split": "holdout",
+    "n": 822,
+    "accuracy": 0.8710462287,
+    "balanced_accuracy": 0.8516436723,
+    "precision": 0.8720292505,
+    "recall": 0.9298245614,
+    "f1": 0.9,
+    "mcc": 0.7219559744,
+    "roc_auc": 0.9251562924,
+    "average_precision": 0.9386706485
+  },
+  "clustering": {
+    "butina_cutoff": 0.6,
+    "butina_clusters": 120,
+    "kmeans_k": 10,
+    "silhouette": {
+      "2": 0.16649277336529558,
+      "3": 0.18263214660232122,
+      "4": 0.20055364407717677,
+      "5": 0.22779055739813528,
+      "6": 0.2597993735096567,
+      "7": 0.2825154940561788,
+      "8": 0.2831158923433891,
+      "9": 0.28972404851197675,
+      "10": 0.2994295441046289
+    }
+  },
+  "cluster_holdout_rf": {
+    "model": "RF_cluster_holdout",
+    "split": "cluster_holdout",
+    "n": 1282,
+    "accuracy": 0.8447737909516381,
+    "balanced_accuracy": 0.809411399451867,
+    "precision": 0.8485181119648738,
+    "recall": 0.9268585131894485,
+    "f1": 0.8859598853868195,
+    "mcc": 0.6506421505969212,
+    "roc_auc": 0.9047578901164781,
+    "average_precision": 0.9343637990619591
+  },
+  "comparison_with_reported": {
+    "holdout_n": {
+      "reported": 822,
+      "this_run": 822
+    },
+    "validation_n": {
+      "reported": 657,
+      "this_run": 657
+    },
+    "RF_holdout_accuracy": {
+      "reported": 0.8771,
+      "this_run": 0.8771
+    },
+    "RF_holdout_roc_auc": {
+      "reported": 0.9247,
+      "this_run": 0.9247
+    },
+    "SVM_holdout_accuracy": {
+      "reported": 0.8844,
+      "this_run": 0.8844
+    },
+    "SVM_holdout_roc_auc": {
+      "reported": 0.9167,
+      "this_run": 0.9167
+    },
+    "SVM_cv_auc": {
+      "reported": 0.9321,
+      "this_run": 0.9321
+    }
+  }
+}
